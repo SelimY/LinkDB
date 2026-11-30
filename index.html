@@ -526,6 +526,7 @@ tbody td{
 .notes-cell::-webkit-scrollbar-thumb{ background:var(--border); border-radius:3px; }
 
 .note-icons{ display:flex; gap:6px; margin-bottom:4px; }
+.note-hr{ border:none; border-top:1px dashed var(--border); margin:6px 0; }
 .note-add-btn, .note-delete-btn{
   display:inline-flex; align-items:center; justify-content:center;
   width:22px; height:22px; border-radius:6px;
@@ -1031,7 +1032,7 @@ tbody td{
   <div class="topbar-inner">
     <div class="brand">
       <span class="brand-mark">◎</span>
-      <span class="brand-text">LinkDB<span class="brand-version">v2.12</span></span>
+      <span class="brand-text">LinkDB<span class="brand-version">v2.13</span></span>
     </div>
     <div class="topbar-right">
       <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme" data-always-enabled>
@@ -3053,17 +3054,19 @@ document.addEventListener('DOMContentLoaded', function(){
   }
 
   function notesCellHtml(post){
+    var pidA = escapeAttr(post.pid);
     var iconsHtml =
       '<div class="note-icons">' +
-        '<button type="button" class="note-add-btn" data-pid="' + escapeAttr(post.pid) + '" aria-label="Add or edit note" title="Add or edit note">' +
-          '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4Z"/><path d="M16 4v4h4"/><line x1="8" y1="12" x2="15" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>' +
-        '</button>' +
         (post.note
-          ? '<button type="button" class="note-delete-btn" data-pid="' + escapeAttr(post.pid) + '" aria-label="Delete note" title="Delete note">' +
-              '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17.5 12.5 8l3.5 3.5L6.5 21H3v-3.5Z"/><path d="M13.5 6 16 3.5 20.5 8 18 10.5"/></svg>' +
+          ? '<button type="button" class="note-delete-btn" data-pid="' + pidA + '" aria-label="Delete note" title="Delete note">' +
+              '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"></path><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12"></path><path d="M9 7V4h6v3"></path></svg>' +
             '</button>'
           : '') +
-      '</div>';
+        '<button type="button" class="note-add-btn" data-pid="' + pidA + '" aria-label="Add or edit note" title="Add or edit note">' +
+          '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2.83 2.83 0 0 0-4-4L4 16v4"></path><path d="M13.5 6.5l4 4"></path></svg>' +
+        '</button>' +
+      '</div>' +
+      '<hr class="note-hr">';
 
     var noteHtml = post.note
       ? '<div class="post-note">' + linkifyText(post.note) + '</div>'
